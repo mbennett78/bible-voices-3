@@ -42,7 +42,7 @@ Ebed-melech=ˈiːbɛdmˌiːlɛk Haggai=hˈæɡaɪ Prochorus=pɹˈɑːkɚɹəs Ni
 Tabitha=tˈæbᵻθə Dionysius=dˌaɪənˈɪʃəs Damaris=dˈæmɚɹɪs Achaia=əkˈeɪə Demetrius=dᵻmˈiːtɹiəs Epaphroditus=ᵻpˌæfɹədˈaɪtəs Onesiphorus=ˌoʊnəsˈɪfɚɹəs
 Patmos=pˈætməs Bethel=bˈɛθəl Mahlah=mˈɑːlə Lo-debar=loʊdˈiːbɑːɹ Sanballat=sænbˈælət Hobab=hˈoʊbæb Haman=hˈeɪmən
 Samaria=səmˈɛɹiə Jezreel=dʒˈɛzɹiəl Michal=mˈaɪkəl Festus=fˈɛstəs Felix=fˈiːlɪks Miriam=mˈɪɹiəm
-Qbows=bˈaʊz Qlive=lˈɪv Qtears=tˈɛɹz Qlives=lˈɪvz Qlivesn=lˈaɪvz Qread=ɹˈɛd Qreed=ɹˈiːd Qbow=bˈoʊ Qbeau=bˈoʊz Qsow=sˈoʊ Qtear=tˈɛɹ Qteer=tˈɪɹ Qteers=tˈɪɹz Qalive=lˈaɪv Qled=lˈɛd Qclose=klˈoʊs Qrefuse=ɹˈɛfjuːs Qpresent=pɹᵻzˈɛnt
+Qbows=bˈaʊz Qlive=lˈɪv Qtears=tˈɛɹz Qlives=lˈɪvz Qlivesn=lˈaɪvz Qread=ɹˈɛd Qreed=ɹˈiːd Qbow=bˈoʊ Qbeau=bˈoʊz Qsow=sˈoʊ Qtear=tˈɛɹ Qteer=tˈɪɹ Qteers=tˈɪɹz Qalive=lˈaɪv Qwind=wˈɪnd Qrevolt=ɹᵻbˈɛl Qrebel=ɹˈɛbəl Qshut=klˈoʊz Qled=lˈɛd Qclose=klˈoʊs Qrefuse=ɹˈɛfjuːs Qpresent=pɹᵻzˈɛnt
 Ephron=ˈiːfɹɑːn Smyrna=smˈɜːnə Colossae=kəlˈɑːsi Laodicea=leɪˌoʊdəsˈiːə Onesimus=oʊnˈɛsəməs Tychicus=tˈɪkəkəs
 """.split())
 
@@ -105,3 +105,18 @@ Zaavan zˈeɪəvən|Zaphenath-paneah zˌæfənæθpənˈiːə|Zeboiim zəbˈɔɪ
 """.strip().splitlines():
     SAY_LAW.update(x.split(" ") for x in line.split("|"))
 SAY = {**SAY_LAW, **SAY}
+
+# More names, for Leviticus, Daniel, Job and Isaiah.
+SAY_FOUR = {}
+for line in """
+Achor ˈeɪkɔːɹ|Adrammelech ədɹˈæməlˌɛk|Aiath ˈeɪæθ|Amoz ˈeɪmɑːz|Anathoth ˈænəθˌɑːθ|Aroer əɹˈoʊɚ|Asaph ˈeɪsəf|Asherahs əʃˈɪɹəz|Ariel ˈɛɹiəl|Azariah ˌæzəɹˈaɪə|Barachel bˈæɹəkˌɛl|Bashan bˈeɪʃən|Beer-elim bˌɪɹˈiːlɪm
+Belteshazzar bˌɛltəʃˈæzɚ|Behemoth bəhˈiːməθ|Buzite bˈʌzaɪt|Calno kˈælnoʊ|Carchemish kˈɑːɹkəmˌɪʃ|Dedanites dˈiːdənˌaɪts|Dibon dˈaɪbɑːn|Dibri dˈɪbɹaɪ|Dimon dˈaɪmɑːn|Eglaim ˈɛɡleɪˌɪm|Eglath-shelishiyah ˌɛɡlæθʃəlˈɪʃɪjə
+Elealeh ˌiːliˈeɪlə|Elihu ᵻlˈaɪhuː|Esar-haddon ˌiːsɑːɹhˈædən|Geba ɡˈiːbə|Gebim ɡˈiːbɪm|Gibeah ɡˈɪbiə|Gozan ɡˈoʊzæn|Hamath hˈeɪmæθ|Hananiah hˌænənˈaɪə|Hanes hˈeɪniːz|Horonaim hˌɔːɹənˈeɪɪm|Hephzibah hˈɛfzɪbə
+Ithamar ˈɪθəmˌɑːɹ|Jahaz dʒˈeɪhæz|Jeberekiah dʒəbˌɛɹəkˈaɪə|Jehoiakim dʒᵻhˈɔɪəkˌɪm|Jemimah dʒəmˈaɪmə|Jeshurun dʒˈɛʃəɹˌʌn|Joah dʒˈoʊə|Keren-happuch kˌɛɹənhˈæpək|Keziah kəzˈaɪə|Kir kˈɪɹ|Kir-hareseth kˌɪɹhˈæɹəsˌɛθ
+Kir-heres kˌɪɹhˈiːɹɛs|Lachish lˈeɪkɪʃ|Laishah leɪˈaɪʃə|Libyans lˈɪbiənz|Luhith lˈuːhɪθ|Madmenah mædmˈiːnə|Maher-shalal-hash-baz mˌeɪɚʃˌælælhˌæʃbˈæz|Medeba mˈɛdəbə|Media mˈiːdiə|Merodach-baladan mˌɛɹədækbˈælədən
+Michmash mˈɪkmæʃ|Naamathite nˈeɪəməθˌaɪt|Oreb ˈɔːɹɛb|Orion ɚɹˈaɪən|Pathros pˈæθɹɑːs|Pekah pˈiːkə|Perazim pˈɛɹəzˌɪm|Pleiades plˈiːədˌiːz|Rabshakeh ɹˈæbʃəkə|Remaliah ɹˌɛməlˈaɪə|Rephaim ɹˈɛfeɪˌɪm|Rezeph ɹˈiːzɛf|Rezin ɹˈiːzɪn
+Sabeans səbˈiːənz|Sela sˈiːlə|Sennacherib sənˈækɚɹˌɪb|Sepharvaim sˌɛfɑːɹvˈeɪɪm|Sharezer ʃɚɹˈiːzɚ|Sharon ʃˈæɹən|Shear-jashub ʃˌɪɹdʒˈeɪʃəb|Shihor ʃˈaɪhɔːɹ|Shiloah ʃaɪlˈoʊə|Shuhite ʃˈuːhaɪt|Tabeal tˈeɪbiəl|Telassar təlˈæsɚ
+Temanite tˈiːmənˌaɪt|Tirhakah tɚhˈeɪkə|Topheth tˈoʊfɛθ|Ulai jˈuːlaɪ|Uphaz jˈuːfæz|Zophar zˈoʊfɚ|Zoan zˈoʊæn|Shelomith ʃəlˈoʊmɪθ
+""".strip().splitlines():
+    SAY_FOUR.update(x.split(" ") for x in line.split("|"))
+SAY = {**SAY_FOUR, **SAY}
