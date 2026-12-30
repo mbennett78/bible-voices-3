@@ -12,19 +12,24 @@ NAMES = re.compile(r"\b(" + "|".join(sorted(SAY, key=len, reverse=True)) + r")((
 
 # Words spelled one way and said two ways. The first rule that fits wins.
 TWO_WAYS = [(re.compile(a), b) for a, b in [
+    (r"\bbows\b(?! (?:down|before))", "Qbeau"), (r"\ba live dog\b", "a Qalive dog"), (r"\btramples and tears\b", "tramples and Qtears"),
+    (r"\brebel even\b", "Qrevolt even"), (r"\black produce\b", "lack Qproduce"), (r"\bI excuse\b", "I Qexcuse"),
+    (r"\bregularly present burnt\b", "regularly Qpresent burnt"),
     (r"\b(do you|ability to|up to|to|you in turn|not|cannot|can|will|Search and) read\b", r"\1 Qreed"), (r"\bread\b", "Qread"),
     (r"\b(their|our|your|own|the|quiet|godly|undisciplined|saves?) lives\b", r"\1 Qlivesn"), (r"\blives\b", "Qlives"),
-    (r"\bthe live one\b", "the Qalive one"), (r"\blive\b", "Qlive"), (r"\blike lead\b", "like Qled"), (r"\bon lead\b", "on Qled"),
-    (r"\b(one|LORD|he|He) tears\b", r"\1 Qtears"), (r"\btears\b", "Qteers"),
+    (r"\bthe live one\b", "the Qalive one"), (r"\blive\b", "Qlive"), (r"\blike lead\b", "like Qled"), (r"\bon lead\b", "on Qled"), (r"\btin,? and lead\b", "tin, and Qled"),
+    (r"\b(one|LORD|he|He|lion and) tears\b", r"\1 Qtears"), (r"\btears\b", "Qteers"),
     (r"\bevery tear\b", "every Qteer"), (r"\btear\b", "Qtear"),
-    (r"\b([Tt]heir) bows\b", r"\1 Qbeau"), (r"\bbows\b", "Qbows"),
+    (r"\b([Tt]heir|The) bows\b", r"\1 Qbeau"), (r"\bbows\b", "Qbows"),
     (r"\b(faulty|a|Your|His|his|my|the|quiver and|sword and|with|without a|from the bent) bow\b(?! stuck| down| before)(?<!from the bow)", r"\1 Qbow"),
     (r"(?<!\bA )\bsow\b", "Qsow"),
     (r"\bclose (it up|their eyes)\b", r"Qshut \1"),
     (r"\b(followed|paid|pay|Pay|and|divides|my) close\b", r"\1 Qclose"),
-    (r"\b(the|like) refuse\b", r"\1 Qrefuse"), (r"\ba rebel\b", "a Qrebel"), (r"\bresist and rebel\b", "resist and Qrevolt"),
+    (r"\b(the|like) refuse\b", r"\1 Qrefuse"), (r"\ba rebel\b", "a Qrebel"), (r"\bresist and rebel\b", "resist and Qrevolt"), (r"\brebel against\b", "Qrevolt against"),
     (r"\bbirth to wind\b", "birth to Qwind"), (r"\bdeliver close\b", "deliver Qshut"),
-    (r"\b(to|may|not|will|but|we|and|thanksgiving,|Then|first|Israelites|them) present (?=\w)(?!with you in|age|time)", r"\1 Qpresent "),
+    (r"\bpresent (?=yoursel|with the bull)", "Qpresent "), (r"\bday, present\b", "day, Qpresent"), (r"\b(the|its|your|their|our|His|all) produce\b", r"\1 Qproduce"),
+    (r"\bhumbly bow\b", "humbly Qbough"),
+    (r"\b([Aa]lso|you) present (?=(a|half|an)\b)", r"\1 Qpresent "), (r"\b(to|may|not|will|but|we|and|thanksgiving,|Then|first|Israelites|them) present (?=\w)(?!with you in|age|time)", r"\1 Qpresent "),
 ]]
 
 
