@@ -14,7 +14,7 @@ NAMES = re.compile(r"\b(" + "|".join(sorted(SAY, key=len, reverse=True)) + r")((
 TWO_WAYS = [(re.compile(a), b) for a, b in [
     (r"\bbows\b(?! (?:down|before))", "Qbeau"), (r"\ba live dog\b", "a Qalive dog"), (r"\btramples and tears\b", "tramples and Qtears"),
     (r"\brebel even\b", "Qrevolt even"), (r"\black produce\b", "lack Qproduce"), (r"\bI excuse\b", "I Qexcuse"),
-    (r"\bregularly present burnt\b", "regularly Qpresent burnt"),
+    (r"\b(regularly|or) present burnt\b", r"\1 Qpresent burnt"),
     (r"\b(do you|ability to|up to|to|you in turn|not|cannot|can|will|Search and) read\b", r"\1 Qreed"), (r"\bread\b", "Qread"),
     (r"\b(their|our|your|own|the|quiet|godly|undisciplined|saves?) lives\b", r"\1 Qlivesn"), (r"\blives\b", "Qlives"),
     (r"\bthe live one\b", "the Qalive one"), (r"\blive\b", "Qlive"), (r"\blike lead\b", "like Qled"), (r"\bon lead\b", "on Qled"), (r"\btin,? and lead\b", "tin, and Qled"),
