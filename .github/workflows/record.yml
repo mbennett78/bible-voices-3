@@ -1,0 +1,63 @@
+# Records the chapters in tools/batch.txt that don't have a recording yet, in both voices.
+# Runs when the list changes, or by hand.
+name: record
+on:
+  push:
+    paths: [tools/batch.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 12 # GitHub runs 20 jobs at once for one account: leave room for the app's own checks
+      matrix:
+        voice: [am_michael, af_heart]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q kokoro-onnx==0.7.0
+          mkdir -p tts audio && find audio -type f | sort > before.txt
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do
+            curl -sSfL --retry 3 -o tts/$f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f
+          done
+      - run: |
+          for n in 0 1 2 3; do
+            python tools/record.py ${{ matrix.voice }} $((${{ matrix.part }} * 4 + n)) 72 &
+            pids="$pids $!"
+          done
+          for p in $pids; do wait $p; done
+      - if: always()
+        run: mkdir new && find audio -type f | sort | comm -23 - before.txt | xargs -r cp --parents -t new
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.voice }}-${{ matrix.part }}
+          path: new/audio
+          if-no-files-found: ignore
+          retention-days: 3
+          compression-level: 0
+  keep:
+    needs: record
+    if: always() # keeps what was recorded, also when a part failed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: audio
+          merge-multiple: true
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio
+          git diff --cached --quiet || git commit -qm "Record more chapters"
+          git pull -q --rebase && git push -q
